@@ -43,7 +43,7 @@ import { NotificationPlugin }
 import { services } from "@web/core/services";
 
 export class MyPlugin extends <mark>Plugin</mark> {
-    <mark>notification = usePlugin(NotificationPlugin)</mark>;
+    <mark>#notification = usePlugin(NotificationPlugin)</mark>;
 
     doSomething() { /* ... */ }
 }
@@ -142,12 +142,12 @@ import { NotificationPlugin }
 import { services } from "@web/core/services";
 
 class TickTockPlugin extends Plugin {
-    notification = usePlugin(NotificationPlugin);
+    #notification = usePlugin(NotificationPlugin);
 
     setup() {
         let counter = 1;
         const id = setInterval(() =&gt; {
-            this.notification.add(`Tick Tock ${counter++}`);
+            this.#notification.add(`Tick Tock ${counter++}`);
         }, 5000);
         <mark>onWillDestroy(() =&gt; clearInterval(id))</mark>;
     }
@@ -188,14 +188,14 @@ import { NotificationPlugin }
 export class Uploader extends Component {
     static template = "my_addon.Uploader";
 
-    <mark>orm = usePlugin(ORM)</mark>;
-    notification = usePlugin(NotificationPlugin);
+    <mark>#orm = usePlugin(ORM)</mark>;
+    #notification = usePlugin(NotificationPlugin);
 
     async onUpload(data) {
-        const [id] = await this.orm.create(
+        const [id] = await this.#orm.create(
             "ir.attachment", [data],
         );
-        this.notification.add(`Uploaded ${id}`);
+        this.#notification.add(`Uploaded ${id}`);
     }
 }</code></pre>
       </section>

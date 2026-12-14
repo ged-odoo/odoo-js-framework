@@ -217,6 +217,32 @@ export class TodoList extends Component {
     </footer>
   </article>
 
+  <article class="slide" data-id="d32ba5e6">
+    <header class="slide-head">
+      <p class="eyebrow">Hooks</p>
+      <h2>A hook cleans up after itself</h2>
+      <p class="lead">What a hook takes, it gives back. The component that calls it never thinks about cleanup.</p>
+    </header>
+    <div class="slide-body">
+      <section>
+        <h3 class="label file">@web/core/utils/hooks.js</h3>
+<pre><code class="language-javascript">import { onMounted, onWillUnmount } from "@odoo/owl";
+
+/**
+ * Ensures a bus event listener is attached
+ * and cleared the proper way.
+ */
+export function useBus(target, type, listener) {
+    <mark>onMounted</mark>(() =&gt; target.addEventListener(type, listener));
+    <mark>onWillUnmount</mark>(() =&gt; target.removeEventListener(type, listener));
+}</code></pre>
+      </section>
+    </div>
+    <footer class="slide-foot">
+      <p>In a component, one line: <code>useBus(bus, "update", () =&gt; this.load())</code>. Owl has the same idea built in, for any target: <code>useListener</code>.</p>
+    </footer>
+  </article>
+
   <article class="slide" data-id="e2915cb6">
     <header class="slide-head">
       <p class="eyebrow">Callback props</p>

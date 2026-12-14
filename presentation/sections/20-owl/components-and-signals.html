@@ -371,6 +371,42 @@ class SomeComponent extends Component {
     </footer>
   </article>
 
+  <article class="slide" data-id="b735cceb">
+    <header class="slide-head">
+      <p class="eyebrow">Hooks</p>
+      <h2>Running code on screen: onMounted</h2>
+      <p class="lead">Call it in <code>setup</code> and give it a function. Owl runs that function once the component is in the page.</p>
+    </header>
+    <div class="slide-body two-col even">
+      <section>
+        <h3 class="label file">counter.js</h3>
+<pre><code class="language-javascript">import { Component, signal, <mark>onMounted</mark> } from "@odoo/owl";
+
+class Counter extends Component {
+    static template = "my_module.Counter";
+
+    counter = signal(0);
+
+    setup() {
+        <mark>onMounted</mark>(() =&gt; {
+            console.log("The counter is on screen");
+        });
+    }
+}</code></pre>
+      </section>
+      <section>
+        <ul class="rows wide-key">
+          <li><span class="key"><code>setup()</code></span><span>Runs first. <code>onMounted</code> keeps the function for later, and does not call it yet.</span></li>
+          <li><span class="key">First render</span><span>Owl renders the template and puts it in the page.</span></li>
+          <li><span class="key"><code>onMounted</code></span><span>Now the function runs, once. The DOM is there: focus an input, measure an element, start a library.</span></li>
+        </ul>
+      </section>
+    </div>
+    <footer class="slide-foot">
+      <p>Every lifecycle hook works this way: called in <code>setup</code>, given a function, run by Owl at its moment.</p>
+    </footer>
+  </article>
+
   <article class="slide" data-id="a71c2f30">
     <header class="slide-head">
       <p class="eyebrow">Hooks</p>
